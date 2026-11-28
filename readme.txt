@@ -4,7 +4,7 @@ Tags: error-tracking, debugging, monitoring, opentelemetry, errors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -75,6 +75,9 @@ JavaScript SDK source: https://github.com/bicho-fyi/bicho-javascript
 Run npm ci, composer install, npm run build, and npm run package. Lockfiles select the SDK versions. dist/ includes readable SDK source, licenses, acknowledgements, and a version manifest. The PHP SDK is namespace-scoped during bundling; its transport behavior is unchanged.
 
 == Changelog ==
+
+= 1.0.1 =
+* Update the bundled JavaScript SDK to 1.1.1 so long V8 browser errors keep the failing stack frame. PHP reporting is unchanged.
 
 = 1.0.0 =
 * Separate opt-in PHP and browser error reporting.

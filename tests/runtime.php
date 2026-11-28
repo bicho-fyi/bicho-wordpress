@@ -103,7 +103,7 @@ namespace {
     });
     define('BICHO_WORDPRESS_DIR', $fixture . '/');
     define('BICHO_WORDPRESS_URL', 'https://wordpress.example/plugins/bicho/');
-    define('BICHO_WORDPRESS_VERSION', '1.0.0');
+    define('BICHO_WORDPRESS_VERSION', '1.0.1');
     $GLOBALS['wp_version'] = '6.9';
     $hooks = $scripts = $inline = [];
     function add_action(string $hook, callable $callback): void { $GLOBALS['hooks'][$hook][] = $callback; }
@@ -138,7 +138,7 @@ namespace {
     if (in_array($mode, ['browser', 'admin', 'invalid-js', 'invalid-key', 'invalid-loopback'], true)) {
         if ($mode === 'browser') {
             check(count($scripts) === 1, 'Browser must enqueue independently of PHP');
-            check($scripts[0] === ['bicho-wordpress', BICHO_WORDPRESS_URL . 'dist/bicho.min.js', [], '1.0.0', false], 'Expected local head script');
+            check($scripts[0] === ['bicho-wordpress', BICHO_WORDPRESS_URL . 'dist/bicho.min.js', [], BICHO_WORDPRESS_VERSION, false], 'Expected local head script');
             check($inline[0][2] === 'after' && str_starts_with($inline[0][1], 'window.Bicho.init('), 'Expected actual global SDK init');
             check(!str_contains($inline[0][1], '</script>') && !str_contains($inline[0][1], 'NEVER-IN-BROWSER') && !str_contains($inline[0][1], 'backend-key'), 'Unsafe browser config');
             $options = json_decode(substr($inline[0][1], strlen('window.Bicho.init('), -2), true, 512, JSON_THROW_ON_ERROR);
@@ -202,7 +202,7 @@ namespace {
             check($attrs['exception.type']['stringValue'] === 'ErrorException', 'Missing exception type');
             check($attrs['exception.message']['stringValue'] === 'actual warning', 'Wrong exception message');
             check($attrs['exception.stacktrace']['stringValue'] === '#0 /plugins/example.php(42): PHP error', 'Wrong original location');
-            check($attrs['wordpress.version']['stringValue'] === '6.9' && $attrs['plugin.version']['stringValue'] === '1.0.0', 'Missing safe tags');
+            check($attrs['wordpress.version']['stringValue'] === '6.9' && $attrs['plugin.version']['stringValue'] === BICHO_WORDPRESS_VERSION, 'Missing safe tags');
             check(!str_contains(json_encode(Client::$payloads), 'DO-NOT-CAPTURE') && !isset($attrs['bicho.contexts']), 'Request data captured');
         }
     }

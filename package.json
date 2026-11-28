@@ -1,6 +1,6 @@
 {
   "name": "bicho-wordpress",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "Apache-2.0",
   "author": "FreshJuice",
@@ -12,7 +12,7 @@
     "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {
-    "@bicho-fyi/javascript": "1.1.0"
+    "@bicho-fyi/javascript": "1.1.1"
   },
   "devDependencies": {
     "axe-core": "4.14.0",

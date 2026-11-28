@@ -48,8 +48,9 @@ try {
     $phpVersion = Composer\InstalledVersions::getPrettyVersion('bicho-fyi/php');
     $jsDir = $root . '/node_modules/@bicho-fyi/javascript';
     $js = json_decode(file_get_contents($jsDir . '/package.json'), true, 512, JSON_THROW_ON_ERROR);
-    if ($phpVersion !== '1.0.0' || $js['version'] !== '1.1.0') {
-        throw new RuntimeException('Expected installed PHP SDK 1.0.0 and JavaScript SDK 1.1.0');
+    $expectedJs = json_decode(file_get_contents($root . '/package.json'), true, 512, JSON_THROW_ON_ERROR)['dependencies']['@bicho-fyi/javascript'];
+    if ($phpVersion !== '1.0.0' || $js['version'] !== $expectedJs) {
+        throw new RuntimeException("Expected installed PHP SDK 1.0.0 and JavaScript SDK $expectedJs");
     }
     $probe = "<?php namespace Bicho; \$value = 'namespace Bicho;';";
     if (scopeSdk($probe) !== "<?php namespace BichoWordPress\\SDK; \$value = 'namespace Bicho;';") {
@@ -94,7 +95,7 @@ try {
     }
     file_put_contents($stage . '/manifest.json', json_encode([
         'php' => ['package' => 'bicho-fyi/php', 'version' => $phpVersion, 'source' => 'https://github.com/bicho-fyi/bicho-php/tree/v1.0.0', 'namespace' => 'BichoWordPress\\SDK'],
-        'javascript' => ['package' => '@bicho-fyi/javascript', 'version' => $js['version'], 'source' => 'https://github.com/bicho-fyi/bicho-javascript/tree/v1.1.0'],
+        'javascript' => ['package' => '@bicho-fyi/javascript', 'version' => $js['version'], 'source' => 'https://github.com/bicho-fyi/bicho-javascript/tree/v' . $expectedJs],
     ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
     removeTree($root . '/build/sdk-previous');
     if (is_dir($root . '/dist') && !rename($root . '/dist', $root . '/build/sdk-previous')) {
@@ -107,7 +108,7 @@ try {
         throw new RuntimeException('Cannot replace dist');
     }
     removeTree($root . '/build/sdk-previous');
-    fwrite(STDOUT, "Bundled PHP SDK 1.0.0 (scoped) and JavaScript SDK 1.1.0.\n");
+    fwrite(STDOUT, "Bundled PHP SDK 1.0.0 (scoped) and JavaScript SDK $expectedJs.\n");
 } catch (Throwable $error) {
     fwrite(STDERR, $error->getMessage() . "\n");
     exit(1);

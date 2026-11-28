@@ -3,7 +3,7 @@
  * Plugin Name: Bicho
  * Plugin URI: https://bicho.fyi
  * Description: Report PHP and browser errors to your own Bicho instance with independent settings for each reporting channel.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.8
  * Requires PHP: 8.2
  * Author: FreshJuice
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('BICHO_WORDPRESS_VERSION', '1.0.0');
+define('BICHO_WORDPRESS_VERSION', '1.0.1');
 define('BICHO_WORDPRESS_DIR', plugin_dir_path(__FILE__));
 define('BICHO_WORDPRESS_URL', plugin_dir_url(__FILE__));
 
