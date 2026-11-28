@@ -103,7 +103,7 @@ namespace {
     });
     define('BICHO_WORDPRESS_DIR', $fixture . '/');
     define('BICHO_WORDPRESS_URL', 'https://wordpress.example/plugins/bicho/');
-    define('BICHO_WORDPRESS_VERSION', '1.0.1');
+    define('BICHO_WORDPRESS_VERSION', '1.0.2');
     $GLOBALS['wp_version'] = '6.9';
     $hooks = $scripts = $inline = [];
     function add_action(string $hook, callable $callback): void { $GLOBALS['hooks'][$hook][] = $callback; }

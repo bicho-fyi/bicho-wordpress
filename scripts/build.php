@@ -94,7 +94,7 @@ try {
         }
     }
     file_put_contents($stage . '/manifest.json', json_encode([
-        'php' => ['package' => 'bicho-fyi/php', 'version' => $phpVersion, 'source' => 'https://github.com/bicho-fyi/bicho-php/tree/v1.0.0', 'namespace' => 'BichoWordPress\\SDK'],
+        'php' => ['package' => 'bicho-fyi/php', 'version' => $phpVersion, 'source' => 'https://github.com/bicho-fyi/bicho-php/tree/' . $phpVersion, 'namespace' => 'BichoWordPress\\SDK'],
         'javascript' => ['package' => '@bicho-fyi/javascript', 'version' => $js['version'], 'source' => 'https://github.com/bicho-fyi/bicho-javascript/tree/v' . $expectedJs],
     ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
     removeTree($root . '/build/sdk-previous');
